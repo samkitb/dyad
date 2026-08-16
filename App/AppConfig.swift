@@ -1,0 +1,41 @@
+import Foundation
+
+/// Every external credential in one file, so wiring the real accounts later is a diff you can
+/// read in ten seconds. Nothing here is a secret: the RevenueCat SDK key is public by design.
+enum AppConfig {
+    /// RevenueCat **public** SDK key. Never a secret (`sk_…`) key.
+    ///
+    /// Currently pointed at the Test Store project carried over from Symmetry, which lets the
+    /// paywall run in the Simulator with no App Store Connect setup. A `test_` key crashes
+    /// release builds by design, so shipping requires the real `appl_` key.
+    static var revenueCatAPIKey: String {
+        #if DEBUG
+        return "test_NNYYSwDRqIFtYIgZgEUXUCNfXDF"
+        #else
+        return "appl_REPLACE_WITH_YOUR_APP_STORE_KEY"
+        #endif
+    }
+
+    /// The entitlement that unlocks Pro. Confirm this against the RevenueCat dashboard; the
+    /// carried-over project uses `premium`.
+    static let proEntitlementID = "premium"
+
+    static let monthlyProductID = "dyad_monthly"
+    static let annualProductID = "dyad_annual"
+
+    /// Prices shown when RevenueCat has no offering configured yet, so the paywall still reads
+    /// correctly on camera. Replaced by live `StoreProduct.localizedPriceString` the moment real
+    /// products exist.
+    static let fallbackMonthlyPrice = "$4.99"
+    static let fallbackAnnualPrice = "$29.99"
+
+    /// Demo controls (hidden three-finger tap on the streak screen). DEBUG only, so there is no
+    /// chance of it appearing in a shipped build or on camera by accident.
+    static var demoControlsEnabled: Bool {
+        #if DEBUG
+        return true
+        #else
+        return false
+        #endif
+    }
+}

@@ -1,0 +1,77 @@
+name: Dyad
+options:
+  bundleIdPrefix: com.samkitdude
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+    # Free personal team (samkitdude@icloud.com). This is the only team this Mac holds
+    # credentials for, and it is what lets the app run on a real iPhone today.
+    # Switch to the paid team "YPFC3P92P2" once it is added under Xcode > Settings > Accounts,
+    # and re-enable CODE_SIGN_ENTITLEMENTS below at the same time.
+    DEVELOPMENT_TEAM: "Z3SPS626MW"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+packages:
+  RevenueCat:
+    url: https://github.com/RevenueCat/purchases-ios-spm.git
+    from: "5.0.0"
+
+targets:
+  Dyad:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: App
+    settings:
+      base:
+        PRODUCT_NAME: Dyad
+        PRODUCT_BUNDLE_IDENTIFIER: com.samkitdude.dyad
+        INFOPLIST_FILE: App/Info.plist
+        # Sign in with Apple and push both require a PAID membership, so a free personal team
+        # cannot provision them and device builds fail outright. The app uses neither right now
+        # (MockAuthProvider, no notifications), so this costs nothing until the paid team lands.
+        # CODE_SIGN_ENTITLEMENTS: App/Dyad.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"          # iPhone only
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_PREVIEWS: YES
+    dependencies:
+      - package: RevenueCat
+        product: RevenueCat
+      - package: RevenueCat
+        product: RevenueCatUI
+
+  DyadTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.samkitdude.dyad.tests
+    dependencies:
+      - target: Dyad
+
+schemes:
+  Dyad:
+    build:
+      targets:
+        Dyad: all
+        DyadTests: [test]
+    test:
+      targets:
+        - DyadTests
