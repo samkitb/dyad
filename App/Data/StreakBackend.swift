@@ -91,7 +91,7 @@ final class MockBackend: StreakBackend {
     init(seed: MockPairingSeed = .gym, me: Person? = nil, now: Date = Date()) {
         self.seed = seed
         // One person across every pairing they are in, so the Timeline can attribute correctly.
-        self.me = me ?? Person(id: UUID(), displayName: "Samkit")
+        self.me = me ?? Person(id: UUID(), displayName: AppConfig.demoUserName)
         self.partner = Person(id: UUID(), displayName: seed.partnerName)
         let tz = TimeZone.current
         pairing = Pairing(

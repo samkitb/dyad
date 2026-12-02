@@ -109,7 +109,7 @@ final class MockAuthProvider: AuthProvider {
 
     /// A real first name rather than "You", so the ring shows a believable initial in every
     /// screenshot. The real provider gets this from Apple.
-    private let fallbackName = "Samkit"
+    private let fallbackName = AppConfig.demoUserName
 
     init() {
         currentUser = StoredProfile.load(idKey: idKey, nameKey: nameKey, fallbackName: fallbackName)

@@ -15,7 +15,7 @@ final class PairingHub {
     var activeIndex = 0
 
     /// One identity across every pairing, so the Timeline can attribute check-ins correctly.
-    private let me = Person(id: UUID(), displayName: "Samkit")
+    private let me = Person(id: UUID(), displayName: AppConfig.demoUserName)
 
     var active: StreakSession? {
         sessions.indices.contains(activeIndex) ? sessions[activeIndex] : sessions.first

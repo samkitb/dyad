@@ -127,6 +127,12 @@ private struct DayCard: View {
                 Image(systemName: "link")
                     .font(.system(size: 12, weight: .heavy))
                     .foregroundStyle(Grad.signature)
+            } else if day == session.today {
+                // Today's window is still open until midnight, so it cannot be broken yet.
+                Text("IN PROGRESS")
+                    .font(Typo.label)
+                    .kerning(1.2)
+                    .foregroundStyle(Palette.textTertiary)
             } else {
                 Text("BROKEN")
                     .font(Typo.label)

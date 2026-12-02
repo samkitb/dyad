@@ -133,9 +133,16 @@ struct WrappedView: View {
     private var highlightProofID: String? {
         let calendar = Calendar(identifier: .gregorian)
         let parts = calendar.dateComponents([.year, .month], from: monthStart)
+        // Walk back to the latest day that actually has a photo: today is often half-done, and a
+        // poster with a hole in the middle reads as broken.
         return session.historyDays
-            .first { $0.year == parts.year && $0.month == parts.month }
-            .flatMap { session.checkIn(for: session.me, on: $0)?.proofID }
+            .lazy
+            .filter { $0.year == parts.year && $0.month == parts.month }
+            .compactMap {
+                self.session.checkIn(for: self.session.me, on: $0)?.proofID
+                    ?? self.session.checkIn(for: self.session.partner, on: $0)?.proofID
+            }
+            .first
     }
 }
 
@@ -182,7 +189,7 @@ private struct WrappedPoster: View {
                 HStack(alignment: .bottom, spacing: 0) {
                     PosterStat(value: "\(longest)", label: "LONGEST", unit: unit)
                     PosterStat(value: "\(totalCheckIns)", label: "CHECK-INS", unit: unit)
-                    PosterStat(value: "\(daysActive)", label: "DAYS ON", unit: unit)
+                    PosterStat(value: "\(daysActive)", label: daysActive == 1 ? "DAY ON" : "DAYS ON", unit: unit)
                     if let topReaction {
                         PosterStat(value: topReaction, label: "MOST SENT", unit: unit, isEmoji: true)
                     }

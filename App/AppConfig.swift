@@ -29,7 +29,11 @@ enum AppConfig {
     static let fallbackMonthlyPrice = "$4.99"
     static let fallbackAnnualPrice = "$29.99"
 
-    /// Demo controls (hidden three-finger tap on the streak screen). DEBUG only, so there is no
+    /// Display name for the local demo profile and seeded pairings. Sign in with Apple replaces it
+    /// with the user's real given name.
+    static let demoUserName = "Sam"
+
+    /// Demo controls (long-press the goal name on the streak screen). DEBUG only, so there is no
     /// chance of it appearing in a shipped build or on camera by accident.
     static var demoControlsEnabled: Bool {
         #if DEBUG
