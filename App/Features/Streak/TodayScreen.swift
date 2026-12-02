@@ -22,7 +22,7 @@ struct TodayScreen: View {
     /// The backend behind *this* pairing, not whichever one happens to be active.
     private var backend: MockBackend? {
         guard let index = hub.sessions.firstIndex(where: { $0 === session }) else { return nil }
-        return hub.backends.indices.contains(index) ? hub.backends[index] : nil
+        return hub.backends.indices.contains(index) ? hub.backends[index] as? MockBackend : nil
     }
 
     /// Gap between your own check-in haptic and the partner-unlock haptic, so the reveal reads as

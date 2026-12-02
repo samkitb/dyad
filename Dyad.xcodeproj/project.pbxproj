@@ -8,14 +8,17 @@
 
 /* Begin PBXBuildFile section */
 		05C6C825547DBE32B3A0A802 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 526302EE7E36367DAC569628 /* Assets.xcassets */; };
+		0D005C1C7AB2F166DF0F7CCF /* JoinCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55D7A6FA388BB2CC42EF30E2 /* JoinCodeView.swift */; };
 		184781BC592CEF4BE641C6EA /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3077B0886D6134DE9A649293 /* RootView.swift */; };
 		19917515B6D083B01B9075FD /* DayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 758E0D3300A2CF839508D078 /* DayDetailView.swift */; };
 		1B311E2DCCEEA07BE2FA1BA2 /* AuthProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA2C4286BA8B89B6C3E3B9D5 /* AuthProvider.swift */; };
 		26E5FA505A0E3914556EC47C /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72EAD026B6DA179803747105 /* Models.swift */; };
 		37AA20E9E4908545ED622D17 /* InviteWaitingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77377DD7363390C10A6EA7C4 /* InviteWaitingView.swift */; };
+		37F8A2DD50DF6460BE5E8B46 /* EmailSignInForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF6979A31CB585A8B239E209 /* EmailSignInForm.swift */; };
 		39C9CB0E87BEEC2B252C80CC /* TodayScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA884E9027D1BD88AA1615A2 /* TodayScreen.swift */; };
 		3F7E73ED7F1D1F9CF6C88EA9 /* DyadApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10901468C8A287044F96DEAD /* DyadApp.swift */; };
 		45D1F1493487780B6E9A1AF4 /* MilestoneCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C49348D3FD96135FF1AE7F6 /* MilestoneCard.swift */; };
+		480A0FC5C64A4B7C240114D0 /* EmailAuthProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D196A1EB9209C6F143CA50D4 /* EmailAuthProvider.swift */; };
 		4DE595B14E058A46B8A76867 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B639F306CFB19FBDB1E360F /* DesignTokens.swift */; };
 		54F7487FABD8C73DC11A1C71 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49F832271D0ECA385FED7172 /* ProStore.swift */; };
 		5713FDE09D66113C810C4C16 /* ProofCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E39E4C1147CE525C2AF1DDB /* ProofCamera.swift */; };
@@ -33,10 +36,12 @@
 		85DD16D9F93AEE2870F78C99 /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 027616EDD1BE6DB6A66D6BE9 /* ActivityView.swift */; };
 		95267F7FDFF59B0A5B008CD5 /* StreakTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A9CFC8D0613D4D1AFBCCE3 /* StreakTier.swift */; };
 		A5E45E113465A926365E0794 /* BreakOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2633211EE208C9CC267C97E5 /* BreakOverlay.swift */; };
+		A949026D8BDBA2BE48D47D5E /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 227EF48A2852567AF8A70765 /* Supabase */; };
 		ADBCFCF0E6CEFD91EDE694AE /* StreakBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68C1191715F7A1872339703C /* StreakBackend.swift */; };
 		B19080E4C2392B12E2A0AE1C /* AppFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D3633CF89DC1DD27FD3827 /* AppFlow.swift */; };
 		B1EA834C77DDB177E6A3A1F6 /* ProofStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C92DFF097C73AE94483A4A46 /* ProofStore.swift */; };
 		C2ACB7E638E576AEC1BCE583 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6D60B555B644357A3C16AA /* PaywallView.swift */; };
+		C428F5B3964D081498D67358 /* SupabaseBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = D326B0584FF8E5D00ECE686B /* SupabaseBackend.swift */; };
 		C58D7B54FE97F032DDBB4743 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B1B25B9AD2648967FF2237 /* Haptics.swift */; };
 		CD2272BB16F1CF8B0EF8F628 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E1FA41874CD11AAAA952EED /* Components.swift */; };
 		DC9E43ADD215D3B32BA90605 /* StreakSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAAA9FE977A3AF12DFB53605 /* StreakSession.swift */; };
@@ -75,6 +80,7 @@
 		48B97A788B20159271BD4694 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		49F832271D0ECA385FED7172 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
 		526302EE7E36367DAC569628 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		55D7A6FA388BB2CC42EF30E2 /* JoinCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinCodeView.swift; sourceTree = "<group>"; };
 		59265A8EE1D7F0FE05233C37 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		60E1E729A0484DE03B7C00BE /* RecentStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentStrip.swift; sourceTree = "<group>"; };
 		68C1191715F7A1872339703C /* StreakBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakBackend.swift; sourceTree = "<group>"; };
@@ -96,10 +102,13 @@
 		C599493CFDE9F8E64FEED147 /* AppTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTabBar.swift; sourceTree = "<group>"; };
 		C92DFF097C73AE94483A4A46 /* ProofStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProofStore.swift; sourceTree = "<group>"; };
 		CC55F639ADDFA50DE692CB0C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		D196A1EB9209C6F143CA50D4 /* EmailAuthProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailAuthProvider.swift; sourceTree = "<group>"; };
+		D326B0584FF8E5D00ECE686B /* SupabaseBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseBackend.swift; sourceTree = "<group>"; };
 		E29BBDBC184EA55D2D94475A /* DyadTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DyadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E506E802633A05A846F5F983 /* PairingHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingHub.swift; sourceTree = "<group>"; };
 		EA2C4286BA8B89B6C3E3B9D5 /* AuthProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthProvider.swift; sourceTree = "<group>"; };
 		FA884E9027D1BD88AA1615A2 /* TodayScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayScreen.swift; sourceTree = "<group>"; };
+		FF6979A31CB585A8B239E209 /* EmailSignInForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailSignInForm.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -109,6 +118,7 @@
 			files = (
 				EE143A0047599EA42BE46612 /* RevenueCat in Frameworks */,
 				6E4B61903051072501233673 /* RevenueCatUI in Frameworks */,
+				A949026D8BDBA2BE48D47D5E /* Supabase in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -118,8 +128,10 @@
 		09EBE68F30209D675EDE27E8 /* Onboarding */ = {
 			isa = PBXGroup;
 			children = (
+				FF6979A31CB585A8B239E209 /* EmailSignInForm.swift */,
 				7CBFE1B7B2D2733270FA569E /* GoalSetupView.swift */,
 				77377DD7363390C10A6EA7C4 /* InviteWaitingView.swift */,
+				55D7A6FA388BB2CC42EF30E2 /* JoinCodeView.swift */,
 				95FA1239468BF211B6BC4622 /* WelcomeView.swift */,
 			);
 			path = Onboarding;
@@ -208,11 +220,13 @@
 			isa = PBXGroup;
 			children = (
 				EA2C4286BA8B89B6C3E3B9D5 /* AuthProvider.swift */,
+				D196A1EB9209C6F143CA50D4 /* EmailAuthProvider.swift */,
 				E506E802633A05A846F5F983 /* PairingHub.swift */,
 				C92DFF097C73AE94483A4A46 /* ProofStore.swift */,
 				49F832271D0ECA385FED7172 /* ProStore.swift */,
 				68C1191715F7A1872339703C /* StreakBackend.swift */,
 				BAAA9FE977A3AF12DFB53605 /* StreakSession.swift */,
+				D326B0584FF8E5D00ECE686B /* SupabaseBackend.swift */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -317,6 +331,7 @@
 			packageProductDependencies = (
 				5B801AEBA32C1199EF37B540 /* RevenueCat */,
 				7DE0B32414D088BB149B03BD /* RevenueCatUI */,
+				227EF48A2852567AF8A70765 /* Supabase */,
 			);
 			productName = Dyad;
 			productReference = 266D53AA97EA36099F3C98F9 /* Dyad.app */;
@@ -370,6 +385,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				E51383277BCE07E586A55C0F /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
+				8314C51FDE2A0528A83D0BAE /* XCRemoteSwiftPackageReference "supabase-swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E1B9678F816821911BBA03AD /* Products */;
@@ -411,10 +427,13 @@
 				4DE595B14E058A46B8A76867 /* DesignTokens.swift in Sources */,
 				3F7E73ED7F1D1F9CF6C88EA9 /* DyadApp.swift in Sources */,
 				EEBE66412D38E8C463C8C722 /* DyadRing.swift in Sources */,
+				480A0FC5C64A4B7C240114D0 /* EmailAuthProvider.swift in Sources */,
+				37F8A2DD50DF6460BE5E8B46 /* EmailSignInForm.swift in Sources */,
 				84D10290D7250DD70B5F3B55 /* GoalSetupView.swift in Sources */,
 				C58D7B54FE97F032DDBB4743 /* Haptics.swift in Sources */,
 				E74A21742FB5538485062963 /* HistoryView.swift in Sources */,
 				37AA20E9E4908545ED622D17 /* InviteWaitingView.swift in Sources */,
+				0D005C1C7AB2F166DF0F7CCF /* JoinCodeView.swift in Sources */,
 				45D1F1493487780B6E9A1AF4 /* MilestoneCard.swift in Sources */,
 				26E5FA505A0E3914556EC47C /* Models.swift in Sources */,
 				7F9AE30C0825A336283B4CB6 /* PairingHub.swift in Sources */,
@@ -430,6 +449,7 @@
 				ADBCFCF0E6CEFD91EDE694AE /* StreakBackend.swift in Sources */,
 				DC9E43ADD215D3B32BA90605 /* StreakSession.swift in Sources */,
 				95267F7FDFF59B0A5B008CD5 /* StreakTier.swift in Sources */,
+				C428F5B3964D081498D67358 /* SupabaseBackend.swift in Sources */,
 				39C9CB0E87BEEC2B252C80CC /* TodayScreen.swift in Sources */,
 				824F90B36AB30F5E8C576471 /* WelcomeView.swift in Sources */,
 				5FA71F4365C860F26008B63F /* WrappedView.swift in Sources */,
@@ -699,6 +719,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		8314C51FDE2A0528A83D0BAE /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
 		E51383277BCE07E586A55C0F /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
@@ -710,6 +738,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		227EF48A2852567AF8A70765 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8314C51FDE2A0528A83D0BAE /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
 		5B801AEBA32C1199EF37B540 /* RevenueCat */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = E51383277BCE07E586A55C0F /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Live backend (Supabase)
+
+- Real accounts with emailed six-digit sign-in codes
+- Real invites: the server generates a code; join by typing it or opening `dyad://join/CODE`
+- Partner check-ins, comments and joins arrive in real time
+- Photo proofs stored in a private bucket that only the pairing's members can read
+- Row level security on every table; the server rejects backdated check-ins
+- Failed check-ins roll back and show a banner instead of silently disappearing
+- Demo mode is unchanged and is still the default when no keys are configured
+
 ## 1.0.0 (submitted to the App Store, waiting for review)
 
 - Shared streak rings with interlock animation on mutual check-in

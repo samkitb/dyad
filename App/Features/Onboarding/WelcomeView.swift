@@ -75,7 +75,9 @@ struct WelcomeView: View {
 
     private var signIn: some View {
         VStack(spacing: Space.sm) {
-            if auth.usesSystemSignIn {
+            if let emailAuth = auth as? EmailAuthProvider {
+                EmailSignInForm(auth: emailAuth, onSignedIn: onSignedIn)
+            } else if auth.usesSystemSignIn {
                 SignInWithAppleButton(.signIn) { auth.prepare($0) } onCompletion: { result in
                     Task { await handle(result) }
                 }

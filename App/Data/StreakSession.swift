@@ -50,6 +50,8 @@ final class StreakSession {
     func stop() {
         observationTask?.cancel()
         observationTask = nil
+        changesTask?.cancel()
+        changesTask = nil
     }
 
     // MARK: Lifecycle
@@ -92,6 +94,7 @@ final class StreakSession {
 
     private func observePartner() {
         observationTask?.cancel()
+        changesTask?.cancel()
         observationTask = Task { [weak self] in
             guard let stream = self?.backend.partnerCheckIns() else { return }
             for await checkIn in stream {
@@ -99,7 +102,20 @@ final class StreakSession {
                 self.receivePartnerCheckIn(checkIn)
             }
         }
+        changesTask = Task { [weak self] in
+            guard let stream = self?.backend.otherChanges() else { return }
+            for await _ in stream {
+                guard let self else { return }
+                await self.reload()
+            }
+        }
     }
+
+    private var changesTask: Task<Void, Never>?
+
+    /// Whether the last attempt to save something to the server failed, so the UI can say so
+    /// instead of silently pretending it worked.
+    private(set) var lastSyncError: String?
 
     private func receivePartnerCheckIn(_ checkIn: CheckIn) {
         guard !checkIns.contains(where: { $0.id == checkIn.id }) else { return }
@@ -372,7 +388,19 @@ final class StreakSession {
         Haptics.success()
         detectMilestone()
         rememberStreak()
-        try? await backend.recordCheckIn(checkIn)
+        do {
+            try await backend.recordCheckIn(checkIn)
+            lastSyncError = nil
+        } catch {
+            // The server is the source of truth. If it refused (offline, or the day rolled over
+            // mid-upload), roll back rather than show a check-in the partner will never see.
+            checkIns.removeAll { $0.id == checkIn.id }
+            lastSyncError = "Couldn't save your check-in. Check your connection and try again."
+        }
+    }
+
+    func clearSyncError() {
+        lastSyncError = nil
     }
 
     /// The high-water mark of the current streak. Every path that can raise the streak has to

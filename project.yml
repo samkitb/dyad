@@ -23,6 +23,9 @@ packages:
   RevenueCat:
     url: https://github.com/RevenueCat/purchases-ios-spm.git
     from: "5.0.0"
+  Supabase:
+    url: https://github.com/supabase/supabase-swift.git
+    from: "2.0.0"
 
 targets:
   Dyad:
@@ -51,6 +54,8 @@ targets:
         product: RevenueCat
       - package: RevenueCat
         product: RevenueCatUI
+      - package: Supabase
+        product: Supabase
 
   DyadTests:
     type: bundle.unit-test

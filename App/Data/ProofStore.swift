@@ -19,8 +19,20 @@ final class ProofStore {
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     }
 
-    private func url(for id: String) -> URL {
+    func url(for id: String) -> URL {
         directory.appendingPathComponent("\(id).jpg")
+    }
+
+    /// Whether the photo is already on this device, so the live backend only downloads what is
+    /// actually missing.
+    func hasLocal(_ id: String) -> Bool {
+        cache[id] != nil || FileManager.default.fileExists(atPath: url(for: id).path)
+    }
+
+    /// Stores a photo that arrived from the server, already downscaled by whoever took it.
+    func storeDownloaded(_ data: Data, id: String) {
+        try? data.write(to: url(for: id), options: .atomic)
+        cache[id] = nil
     }
 
     @discardableResult

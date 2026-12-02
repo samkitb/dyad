@@ -11,18 +11,27 @@ import Observation
 @Observable
 final class PairingHub {
     private(set) var sessions: [StreakSession] = []
-    private(set) var backends: [MockBackend] = []
+    private(set) var backends: [any StreakBackend] = []
     var activeIndex = 0
 
     /// One identity across every pairing, so the Timeline can attribute check-ins correctly.
-    private let me = Person(id: UUID(), displayName: AppConfig.demoUserName)
+    /// Under the live backend this becomes the signed-in Supabase user.
+    private var me = Person(id: UUID(), displayName: AppConfig.demoUserName)
 
     var active: StreakSession? {
         sessions.indices.contains(activeIndex) ? sessions[activeIndex] : sessions.first
     }
 
+    /// The active pairing's demo backend. Nil under the live backend, which the demo controls and
+    /// the simulated onboarding steps treat as "not available".
     var activeBackend: MockBackend? {
-        backends.indices.contains(activeIndex) ? backends[activeIndex] : backends.first
+        let index = backends.indices.contains(activeIndex) ? activeIndex : 0
+        return backends.indices.contains(index) ? backends[index] as? MockBackend : nil
+    }
+
+    var activeLiveBackend: SupabaseBackend? {
+        let index = backends.indices.contains(activeIndex) ? activeIndex : 0
+        return backends.indices.contains(index) ? backends[index] as? SupabaseBackend : nil
     }
 
     /// The Timeline only exists once there is more than one pairing to merge. With one pairing it
@@ -31,8 +40,9 @@ final class PairingHub {
 
     var pairings: [Pairing] { sessions.compactMap(\.pairing) }
 
+    /// Seeds the demo pairing. The live backend loads real pairings through `loadLive` instead.
     func start() async {
-        guard sessions.isEmpty else { return }
+        guard !AppConfig.usesLiveBackend, sessions.isEmpty else { return }
         await add(seed: .gym)
     }
 
@@ -48,12 +58,54 @@ final class PairingHub {
         return session
     }
 
+    // MARK: Live
+
+    /// Replaces everything with the signed-in user's real pairings, oldest first.
+    func loadLive(me: Person) async throws {
+        guard let client = Cloud.client else { return }
+        reset()
+        self.me = me
+        let ids = try await LiveDirectory.myPairingIDs(client: client, userID: me.id)
+        for id in ids {
+            await addLive(pairingID: id)
+        }
+    }
+
+    @discardableResult
+    func addLive(pairingID: UUID) async -> StreakSession? {
+        guard let client = Cloud.client else { return nil }
+        if let existing = backends.firstIndex(where: { ($0 as? SupabaseBackend)?.pairingID == pairingID }) {
+            activeIndex = existing
+            return sessions[existing]
+        }
+        let backend = SupabaseBackend(pairingID: pairingID, me: me, client: client)
+        let session = StreakSession(backend: backend)
+        await session.start()
+        backends.append(backend)
+        sessions.append(session)
+        activeIndex = sessions.count - 1
+        return session
+    }
+
+    /// Drops every session, e.g. on sign-out.
+    func reset() {
+        for session in sessions { session.stop() }
+        for backend in backends { (backend as? SupabaseBackend)?.stop() }
+        sessions.removeAll()
+        backends.removeAll()
+        activeIndex = 0
+    }
+
     func removeActive() {
-        guard sessions.indices.contains(activeIndex), sessions.count > 1 else { return }
+        guard sessions.indices.contains(activeIndex) else { return }
+        // The demo always keeps one pairing on screen; the live app can genuinely have none left,
+        // which sends the user back to onboarding.
+        guard AppConfig.usesLiveBackend || sessions.count > 1 else { return }
         sessions[activeIndex].stop()
+        (backends[activeIndex] as? SupabaseBackend)?.stop()
         sessions.remove(at: activeIndex)
         backends.remove(at: activeIndex)
-        activeIndex = min(activeIndex, sessions.count - 1)
+        activeIndex = max(0, min(activeIndex, sessions.count - 1))
     }
 
     func select(_ index: Int) {

@@ -9,6 +9,8 @@ struct InviteWaitingView: View {
     let goal: String
     let inviteCode: String
     let myInitial: String
+    /// Demo data only. Against the real backend the screen moves on when the partner joins.
+    var showsSimulateButton = true
     let onPartnerJoined: () -> Void
 
     @State private var ghostPulse = false
@@ -19,7 +21,7 @@ struct InviteWaitingView: View {
         I started a streak on Dyad: \(goal).
 
         It only works with two people, and if either of us misses a day we both go back to zero. \
-        Join me with code \(inviteCode).
+        Join me with code \(inviteCode), or tap dyad://join/\(inviteCode)
         """
     }
 
@@ -35,7 +37,7 @@ struct InviteWaitingView: View {
                 Spacer()
                 shareButton
                 #if DEBUG
-                simulateJoinButton
+                if showsSimulateButton { simulateJoinButton }
                 #endif
             }
             .padding(.horizontal, Space.md)

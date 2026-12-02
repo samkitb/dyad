@@ -29,6 +29,21 @@ enum AppConfig {
     static let fallbackMonthlyPrice = "$4.99"
     static let fallbackAnnualPrice = "$29.99"
 
+    // MARK: Supabase
+
+    /// Project URL from Supabase > Project Settings > API, e.g. `https://abcd1234.supabase.co`.
+    /// Leave empty to run on local demo data with no account at all.
+    static let supabaseURL = ""
+
+    /// The project's **anon / publishable** key. Public by design: every table is protected by
+    /// row level security (see `supabase/migrations`). Never put the `service_role` key here.
+    static let supabaseAnonKey = ""
+
+    /// True once both values above are filled in. Everything else follows from this one switch.
+    static var usesLiveBackend: Bool {
+        URL(string: supabaseURL)?.host != nil && !supabaseAnonKey.isEmpty
+    }
+
     /// Display name for the local demo profile and seeded pairings. Sign in with Apple replaces it
     /// with the user's real given name.
     static let demoUserName = "Sam"
@@ -37,7 +52,8 @@ enum AppConfig {
     /// chance of it appearing in a shipped build or on camera by accident.
     static var demoControlsEnabled: Bool {
         #if DEBUG
-        return true
+        // The demo panel rewrites local mock history; against real data it would only mislead.
+        return !usesLiveBackend
         #else
         return false
         #endif

@@ -16,6 +16,16 @@ protocol StreakBackend: AnyObject {
     func recordReaction(_ emoji: String, from personID: UUID) async throws
     /// Live partner check-ins. Supabase Realtime feeds this; the mock fakes it.
     func partnerCheckIns() -> AsyncStream<CheckIn>
+    /// Fires when anything else about the pairing changed remotely (a comment, the partner
+    /// joining), so the session knows to re-pull a snapshot.
+    func otherChanges() -> AsyncStream<Void>
+}
+
+extension StreakBackend {
+    /// The mock has no remote side, so nothing else ever changes underneath it.
+    func otherChanges() -> AsyncStream<Void> {
+        AsyncStream { $0.finish() }
+    }
 }
 
 struct SessionSnapshot: Sendable {

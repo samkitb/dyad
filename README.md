@@ -170,6 +170,13 @@ Install on a connected iPhone:
 ./tools/install-to-phone.sh
 ```
 
+### Live backend (optional)
+
+Out of the box the app runs on seeded demo data. Add a Supabase project URL and anon key to
+`AppConfig.swift` and it switches to real accounts (emailed sign-in codes), real invites, and
+live partner sync with photo proofs. All of it is protected by row level security. Setup takes
+about five minutes: [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md).
+
 ### Demo controls (DEBUG only)
 
 Press and hold the goal name on the streak screen to open a hidden panel that lets you simulate a
@@ -180,7 +187,7 @@ rank. These are compiled out of release builds via `AppConfig.demoControlsEnable
 
 Shipping next, after v1.0 clears review:
 
-- Server-side pairing sync and real-time partner updates
+- Sign in with Apple on the live backend (email codes work today)
 - Remote push delivery for reminders and the Nudge button
 - Animated launch screen and alternate app icons
 - Widgets and Live Activities for the at-risk countdown
@@ -188,6 +195,7 @@ Shipping next, after v1.0 clears review:
 ## Docs
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Live backend setup](docs/SUPABASE_SETUP.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Monetization](docs/MONETIZATION.md)
 - [App Store submission](docs/APP_STORE.md)

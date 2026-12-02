@@ -2,20 +2,19 @@ import SwiftUI
 
 @main
 struct DyadApp: App {
-    /// The two lines that change when the real services land: `MockBackend` becomes
-    /// `SupabaseBackend(pairingID:)` inside `PairingHub`, and `MockAuthProvider` becomes
-    /// `AppleAuthProvider`. Both are already written against the same protocols, so no screen is
-    /// affected.
-    @State private var hub = PairingHub()
-    @State private var auth = MockAuthProvider()
+    /// With `AppConfig.supabaseURL` and `supabaseAnonKey` filled in, sign-in is a real emailed
+    /// code and every pairing is a `SupabaseBackend`. Left empty, the app runs on the seeded demo
+    /// data exactly as before, which is what the screenshots and tests use.
+    @State private var hub: PairingHub
     @State private var store = ProStore()
     @State private var flow: AppFlow
+    private let auth: any AuthProvider
 
     init() {
         let hub = PairingHub()
-        let auth = MockAuthProvider()
+        let auth: any AuthProvider = Cloud.client.map { EmailAuthProvider(client: $0) } ?? MockAuthProvider()
+        self.auth = auth
         _hub = State(initialValue: hub)
-        _auth = State(initialValue: auth)
         _flow = State(initialValue: AppFlow(auth: auth, hub: hub))
     }
 

@@ -27,16 +27,27 @@ struct RootView: View {
 
             case .goal:
                 GoalSetupView { goal in Task { await flow.setGoal(goal) } }
+                    .overlay(alignment: .top) { goalExtras }
                     .transition(.asymmetric(
                         insertion: .move(edge: .trailing).combined(with: .opacity),
                         removal: .move(edge: .leading).combined(with: .opacity)
                     ))
 
+            case .join:
+                JoinCodeView(
+                    isBusy: flow.isBusy,
+                    errorMessage: flow.errorMessage,
+                    onJoin: { code in Task { await flow.join(code: code) } },
+                    onBack: flow.backToGoal
+                )
+                .transition(.move(edge: .trailing).combined(with: .opacity))
+
             case .waiting:
                 InviteWaitingView(
                     goal: session?.pairing?.goal ?? "",
                     inviteCode: flow.inviteCode,
-                    myInitial: String(flow.user?.displayName.prefix(1) ?? "Y").uppercased()
+                    myInitial: String(flow.user?.displayName.prefix(1) ?? "Y").uppercased(),
+                    showsSimulateButton: !flow.isLive
                 ) {
                     Task { await flow.partnerJoined() }
                 }
@@ -50,6 +61,7 @@ struct RootView: View {
             }
         }
         .animation(Motion.standard, value: flow.step)
+        .onOpenURL { flow.handle(url: $0) }
         .onChange(of: session?.phase) { _, phase in
             if phase == .breaking { runBreakSequence() }
         }
@@ -82,11 +94,25 @@ struct RootView: View {
                     SettingsView(
                         session: session,
                         store: store,
-                        onLeavePairing: flow.replayOnboarding
+                        onLeavePairing: { Task { await flow.leavePairing() } }
                     )
                 }
             }
             .blur(radius: showBreakMessage ? 2 : 0)
+            .overlay(alignment: .top) {
+                if let message = session.lastSyncError {
+                    Button { session.clearSyncError() } label: {
+                        Label(message, systemImage: "exclamationmark.triangle.fill")
+                            .font(Typo.caption)
+                            .foregroundStyle(Palette.textPrimary)
+                            .padding(Space.sm)
+                            .background(Capsule().fill(Palette.danger.opacity(0.9)))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, Space.md)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                }
+            }
 
             // The break takes over the screen. A tab bar mid-shatter would let the user navigate
             // away from the one moment the app is built around.
@@ -113,6 +139,29 @@ struct RootView: View {
             set: { if $0 == nil { session.clearMilestone() } }
         )) { milestone in
             MilestoneSheet(milestone: milestone, session: session) { session.clearMilestone() }
+        }
+    }
+
+    /// Live only: the invited friend's way in, plus any error from creating the pairing.
+    @ViewBuilder
+    private var goalExtras: some View {
+        if flow.isLive {
+            VStack(spacing: Space.xs) {
+                HStack {
+                    Spacer()
+                    Button("Have an invite code?") { flow.showJoin() }
+                        .font(Typo.label)
+                        .foregroundStyle(Grad.signature)
+                        .padding(.top, Space.xs)
+                }
+                if let message = flow.errorMessage {
+                    Text(message)
+                        .font(Typo.caption)
+                        .foregroundStyle(Palette.danger)
+                }
+                if flow.isBusy { ProgressView().tint(Palette.textSecondary) }
+            }
+            .padding(.horizontal, Space.md)
         }
     }
 
